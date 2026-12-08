@@ -1,50 +1,29 @@
-# Passwordless Authentication Implementation
+# Passwordless Authentication
 
-## Project Overview
-This project demonstrates a **Passwordless Authentication** setup using **Okta**, **WebAuthn**, and **Magic Links**. It eliminates passwords while maintaining strong security, improving user experience and reducing phishing risks.
+WebAuthn enrollment, recovery, and policy design.
 
-## Features
-- **WebAuthn (Biometric/FIDO2) Authentication**
-- **Magic Link Login Flow**
-- **Adaptive Authentication Policies**
-- **Okta API Integration for User Management**
+**Status: design notes and lab plan.** This repository currently contains documentation only. Executable scripts, deployment configuration, and recorded test results have not been published here.
 
----
+## Engineering approach
 
-## Prerequisites
-- [ ] Okta Developer Account ([Sign up for free](https://developer.okta.com/))
-- [ ] Python 3.x installed
-- [ ] WebAuthn-supported browser (Chrome, Edge, etc.)
-- [ ] Okta API Token
+1. Define the authentication assurance needed for each application.
+2. Evaluate FIDO2/WebAuthn enrollment and user verification against that requirement.
+3. Test lost-device recovery and additional authenticator enrollment as security-sensitive paths.
+4. Distinguish passwordless email links from phishing-resistant authentication. Okta documents email authentication as susceptible to phishing.
+5. Record supported browsers, authenticator configuration, policy decisions, and expected denial behavior.
 
----
+## Evidence required for a completed lab
 
-## Setup Instructions
+- Sanitized configuration and architecture showing trust boundaries.
+- Reproducible setup steps with actual dependencies and platform prerequisites.
+- Positive and negative test cases with expected and observed results.
+- Troubleshooting notes tied to captured evidence.
+- Rollback or cleanup steps and known limitations.
 
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/yourgithubusername/passwordless-auth.git
-cd passwordless-auth
-```
+No production outcomes or completed test runs are claimed by this plan.
 
-### 2️⃣ Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+## Technical reference
 
-### 3️⃣ Configure Environment Variables
-Create a `.env` file in the project root and add:
-```
-OKTA_ORG_URL=https://your-okta-domain.okta.com
-OKTA_API_TOKEN=your_api_token
-```
+[Official guidance](https://help.okta.com/oie/en-us/Content/topics/identity-engine/authenticators/configure-email-authenticator.htm) informs this design. It does not certify that the planned lab has been implemented.
 
-### 4️⃣ Run the Passwordless Authentication Setup
-```bash
-python setup_passwordless.py
-```
-
----
-
-
-
+[Return to my IAM profile](https://github.com/TechwTre)
